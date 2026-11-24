@@ -58,6 +58,9 @@ class CrawlerData(object):
         else:
             page_request = json_to_request(self.request.args)
 
+        if page_request is None:
+            return None
+
         if page_request.crawler_name == "":
             page_request.crawler_name = None
         if page_request.handler_name == "":

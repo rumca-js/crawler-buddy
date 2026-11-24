@@ -257,6 +257,8 @@ class Crawler(object):
         force = server_request.args.get("force")
 
         request = self.get_request_data(server_request)
+        if not request:
+            return None
         if not request.client_id:
             request.client_id = str(getattr(server_request, "remote_addr", ""))
 
@@ -269,6 +271,8 @@ class Crawler(object):
         force = server_request.args.get("force")
 
         request = self.get_request_data(server_request)
+        if not request:
+            return None
         if not request.client_id:
             request.client_id = str(getattr(server_request, "remote_addr", ""))
 

@@ -10,7 +10,7 @@
 .PHONY: install installsysdeps
 .PHONY: run
 .PHONY: reformat
-.PHONY: backfiles test test-min test-real
+.PHONY: backfiles test test-min test-real test-views
 
 CP = cp
 PROJECT_NAME = crawler-buddy
@@ -47,10 +47,13 @@ reformat:
 backfiles:
 	find . -type f -name "*.bak" -exec rm -f {} +
 
-test: test-min test-real
+test: test-unit test-views test-real
 
 test-unit:
 	poetry run python -u -m unittest discover -s tests/unit -v 2>&1 | tee test_output.txt
+
+test-views:
+	poetry run python -u -m unittest discover -s tests/views -v 2>&1 | tee test_output.txt
 
 test-real:
 	poetry run python -u -m unittest discover -s tests/real -v 2>&1 | tee test_output.txt
