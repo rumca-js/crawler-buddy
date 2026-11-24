@@ -41,7 +41,7 @@ class CrawlerData(object):
             if handler is not None:
                 page_request.handler_name = handler.__class__.__name__
 
-        if not page_request:
+        if not page_request or not page_request.crawler_type:
             WebLogger.error(
                 "Url:{} Cannot run request without crawler".format(url)
             )

@@ -164,7 +164,7 @@ class Configuration(object):
 
         config = self.crawler_config
         for item in config:
-            if crawler_name == item["crawler_name"]:
+            if crawler_name == item.get("crawler_name") or crawler_name == item.get("crawler_class_name"):
                 return item.get("crawler_class_name")
 
     def is_allowed(self, id) -> bool:

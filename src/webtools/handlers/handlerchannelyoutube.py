@@ -28,21 +28,21 @@ class YouTubeChannelHandlerJson(YouTubeChannelHandler):
     def get_json_data(self):
         from utils.programwrappers import ytdlp
 
-        yt = ytdlp.YTDLP(self.url)
-        text = yt.get_followers_count()
-        if text:
-            try:
-                self.social_data["followers_count"] = int(text)
-            except Exception as E:
-                pass
+        try:
+            yt = ytdlp.YTDLP(self.url)
+            text = yt.get_followers_count()
+            if text:
+                try:
+                    self.social_data["followers_count"] = int(text)
+                    return self.social_data
+                except Exception as E:
+                    pass
+        except Exception:
+            pass
 
-        return self.social_data
-
-        """
-    def get_json_data(self):
         response = self.get_response()
         # if rss returns invalid, no point in downloading anything
-        if not response.is_valid():
+        if not response or not response.is_valid():
             return self.social_data
 
         entries = self.get_entries()
@@ -55,7 +55,7 @@ class YouTubeChannelHandlerJson(YouTubeChannelHandler):
                 self.social_data["followers_count"] = json.get_followers_count()
                 return self.social_data
 
-        """
+        return self.social_data
 
     def get_followers_count(self):
         """

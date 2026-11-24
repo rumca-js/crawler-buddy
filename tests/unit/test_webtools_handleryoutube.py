@@ -229,15 +229,15 @@ class YouTubeVideoHandlerJsonTest(FakeInternetTestCase):
 
         self.assertFalse(social_data is None)
 
-        self.assertTrue(social_data["thumbs_up"])
-        self.assertTrue(social_data["thumbs_down"])
-        self.assertTrue(social_data["view_count"])
-        self.assertFalse(social_data["rating"])
-        self.assertTrue(social_data["upvote_ratio"])
-        self.assertTrue(social_data["upvote_diff"])
-        self.assertTrue(social_data["upvote_view_ratio"])
-        self.assertFalse(social_data["stars"])
-        self.assertTrue(social_data["followers_count"])
+        self.assertTrue(social_data.thumbs_up)
+        self.assertTrue(social_data.thumbs_down)
+        self.assertTrue(social_data.view_count)
+        self.assertFalse(social_data.rating)
+        self.assertTrue(social_data.upvote_ratio)
+        self.assertTrue(social_data.upvote_diff)
+        self.assertTrue(social_data.upvote_view_ratio)
+        self.assertFalse(social_data.stars)
+        self.assertTrue(social_data.followers_count)
 
     def test_get_social_data__none(self):
         MockRequestCounter.mock_page_requests = 0
@@ -251,15 +251,15 @@ class YouTubeVideoHandlerJsonTest(FakeInternetTestCase):
 
         self.assertFalse(social_data is None)
 
-        self.assertFalse(social_data["thumbs_up"])
-        self.assertFalse(social_data["thumbs_down"])
-        self.assertFalse(social_data["view_count"])
-        self.assertFalse(social_data["rating"])
-        self.assertFalse(social_data["upvote_ratio"])
-        self.assertFalse(social_data["upvote_diff"])
-        self.assertFalse(social_data["upvote_view_ratio"])
-        self.assertFalse(social_data["stars"])
-        self.assertFalse(social_data["followers_count"])
+        self.assertFalse(social_data.thumbs_up)
+        self.assertFalse(social_data.thumbs_down)
+        self.assertFalse(social_data.view_count)
+        self.assertFalse(social_data.rating)
+        self.assertFalse(social_data.upvote_ratio)
+        self.assertFalse(social_data.upvote_diff)
+        self.assertFalse(social_data.upvote_view_ratio)
+        self.assertFalse(social_data.stars)
+        self.assertFalse(social_data.followers_count)
 
     def test_get_language(self):
         MockRequestCounter.mock_page_requests = 0

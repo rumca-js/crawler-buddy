@@ -678,7 +678,7 @@ class UrlTest(FakeInternetTestCase):
 
         self.assertEqual(type(url.get_handler().p), HtmlPage)
 
-        url.response = PageResponseObject(link, None, status_code=500)
+        url.get_handler().streams[link] = PageResponseObject(link, None, status_code=500)
 
         # call tested function
         self.assertFalse(url.is_valid())
@@ -1053,8 +1053,7 @@ class UrlTest(FakeInternetTestCase):
         # call tested function
         properties = url.get_social_properties()
 
-        self.assertIn("followers_count", properties)
-        self.assertTrue(properties["followers_count"])
+        self.assertTrue(properties.followers_count)
 
         # RSS + HTML + video
         self.assertEqual(MockRequestCounter.mock_page_requests, 3)
@@ -1071,14 +1070,9 @@ class UrlTest(FakeInternetTestCase):
         # call tested function
         properties = url.get_social_properties()
 
-        self.assertIn("view_count", properties)
-        self.assertTrue(properties["view_count"])
-
-        self.assertIn("thumbs_up", properties)
-        self.assertTrue(properties["thumbs_up"])
-
-        self.assertIn("thumbs_down", properties)
-        self.assertTrue(properties["thumbs_down"])
+        self.assertTrue(properties.view_count)
+        self.assertTrue(properties.thumbs_up)
+        self.assertTrue(properties.thumbs_down)
 
         # return dislike + youtube json
         self.assertEqual(MockRequestCounter.mock_page_requests, 2)
@@ -1093,8 +1087,7 @@ class UrlTest(FakeInternetTestCase):
         # call tested function
         properties = url.get_social_properties()
 
-        self.assertIn("stars", properties)
-        self.assertTrue(properties["stars"])
+        self.assertTrue(properties.stars)
 
         self.assertEqual(MockRequestCounter.mock_page_requests, 1)
 
@@ -1108,8 +1101,7 @@ class UrlTest(FakeInternetTestCase):
         # call tested function
         properties = url.get_social_properties()
 
-        self.assertIn("upvote_ratio", properties)
-        self.assertTrue(properties["upvote_ratio"])
+        self.assertTrue(properties.upvote_ratio)
 
         self.assertEqual(MockRequestCounter.mock_page_requests, 1)
 
@@ -1123,9 +1115,9 @@ class UrlTest(FakeInternetTestCase):
         # call tested function
         properties = url.get_social_properties()
 
-        self.assertIn("view_count", properties)
-        self.assertIn("thumbs_up", properties)
-        self.assertIn("thumbs_down", properties)
+        self.assertFalse(properties.view_count)
+        self.assertFalse(properties.thumbs_up)
+        self.assertFalse(properties.thumbs_down)
 
         self.assertEqual(MockRequestCounter.mock_page_requests, 0)
 

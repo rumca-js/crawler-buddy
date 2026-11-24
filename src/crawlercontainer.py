@@ -221,13 +221,13 @@ class CrawlerContainer(object):
 
     def get(self, crawl_id=None, crawl_type=None, request=None) -> CrawlItem | None:
         """Get crawl item by ID if not expired."""
+        if crawl_id is None and request:
+            crawl_id = self.find(crawl_type=crawl_type, request=request)
+
         if crawl_id is not None:
             for item in reversed(self.container):
                 if item.crawl_id == crawl_id:
                     return item
-
-        if crawl_id is None and request:
-            crawl_id = self.find(crawl_type=crawl_type, request=request)
 
         return None
 

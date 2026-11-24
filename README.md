@@ -19,8 +19,11 @@ The Crawling Server is an HTTP-based web crawler that delivers data in an easily
 Main Available Endpoints:
  - GET / - Provides index page
  - GET /info - Displays information about available crawlers.
+ - GET /memory - Memory profiling and allocation info.
  - GET /system - Information about system.
  - GET /debug - debug information
+ - GET /about - Server information and version.
+ - GET /entry-rules - Displays active entry rules.
 
 Operation Endpoints:
 
@@ -36,6 +39,9 @@ Forms:
  - GET /link - form for link information
  - GET /ping - form for checking page status, if it is up, or not
  - GET /rssify - form for RSS contents
+ - GET /headers - form and view for HTTP headers
+ - GET /scanlinks - form for scanning links
+ - GET /scandomains - form for scanning domains
 
 Contents:
  - GET /contentsr - Returns contents of URL, and status code as is
@@ -57,10 +63,11 @@ API:
  - GET /api/archives - Provides archives links (to web archive etc)
  - GET /api/clear - clears history, removes all history entries
  - GET /api/remove - removes history entry
+ - POST /set - updates configuration parameters
 
 ## /api/get request
 
-The getj Entpoint request arguments
+The /api/get endpoint request arguments
 
 - url (string): The URL to crawl
 - crawler_name (optional, string): The name of the crawler
@@ -126,7 +133,7 @@ Please refer to [webtoolkit](https://github.com/rumca-js/webtoolkit)
 
 Question: What if someone wants to make two paralell crawling methods, to make crawling faster?
 
-Answer: Not a problem, just call twice /getj Endpoint, with different crawling methods, and use the first received response
+Answer: Not a problem, just call twice /api/get Endpoint, with different crawling methods, and use the first received response
 
 Question: Does it support proxy?
 
@@ -160,7 +167,7 @@ Partial unverified support:
 
 These methods can be selected for each individual URL for crawling.
 
-Crawling methods like /crawlj can be called with crawl settings, which commonly are:
+Crawling methods like /api/get can be called with crawl settings, which commonly are:
  - crawler_name - name of the desired crawler
  - crawler_type - crawler class
  - handler_class - handler clas, useful if you want to read an URL using 'HttpPageHandler', as normal vanilla HTTP processing, as if read by a browser

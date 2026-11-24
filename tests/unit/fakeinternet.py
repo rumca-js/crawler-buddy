@@ -45,6 +45,9 @@ class FakeInternetTestCase(unittest.TestCase):
         Url.get_request_for_url = FakeInternetTestCase.get_request_for_url
         Url.get_request_for_request = FakeInternetTestCase.get_request_for_request
 
+        from src.configuration import Configuration
+        Configuration.get_object().data["default_browser"] = "MockCrawler"
+
     def get_response(self):
         if self.request.crawler_name == "YtdlpCrawler":
             self.request.crawler_type = YtdlpCrawlerMock(request=self.request)
@@ -68,9 +71,15 @@ class FakeInternetTestCase(unittest.TestCase):
     def get_request_for_request(self, request):
         if self.request.crawler_name == "YtdlpCrawler":
             self.request.crawler_type = YtdlpCrawlerMock(request=self.request)
-        else:
-            self.request.crawler_name == "MockCrawler"
+        elif self.request.crawler_name in (None, "", "MockCrawler"):
+            self.request.crawler_name = "MockCrawler"
             self.request.crawler_type = MockCrawler(request=self.request)
+        else:
+            crawler_class = FakeInternetTestCase.get_crawler_from_string(self.request.crawler_name)
+            if crawler_class:
+                self.request.crawler_type = crawler_class(request=self.request)
+            else:
+                self.request.crawler_type = None
 
         return request
 

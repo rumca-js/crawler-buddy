@@ -851,8 +851,10 @@ def social():
 
     text = "<h1>Social</h1>"
 
-    for social_property, social_value in page_url.get_social_properties().items():
-        text += f"<div>{social_property} {social_value}<div>".format(feed, feed)
+    social_data = page_url.get_social_properties()
+    social_dict = social_data.to_dict() if hasattr(social_data, "to_dict") else (social_data or {})
+    for social_property, social_value in social_dict.items():
+        text += f"<div>{social_property} {social_value}</div>"
 
     return get_html(id=id, body=text, title="Social")
 

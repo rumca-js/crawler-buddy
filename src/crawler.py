@@ -135,10 +135,14 @@ class CrawlerTypeSocialData(object):
         all_properties = None
         try:
             page_url = webtools.Url(url)
-            all_properties = page_url.get_social_properties()
+            social_data = page_url.get_social_properties()
 
-            if all_properties is None:
+            if social_data is None:
                 all_properties = get_all_properties__error("Cannot obtain social data")
+            elif hasattr(social_data, "to_dict"):
+                all_properties = social_data.to_dict()
+            else:
+                all_properties = social_data
 
             page_url.close()
         except Exception as E:
@@ -254,7 +258,7 @@ class Crawler(object):
 
         request = self.get_request_data(server_request)
         if not request.client_id:
-            request.client_id = str(server_request.remote_addr)
+            request.client_id = str(getattr(server_request, "remote_addr", ""))
 
         result = self.get_crawl_with_method(request=request, crawl_type=CrawlerContainer.CRAWL_TYPE_SOCIALDATA, force=force)
 
@@ -266,7 +270,7 @@ class Crawler(object):
 
         request = self.get_request_data(server_request)
         if not request.client_id:
-            request.client_id = str(server_request.remote_addr)
+            request.client_id = str(getattr(server_request, "remote_addr", ""))
 
         result = self.get_crawl_with_method(request=request, crawl_type=CrawlerContainer.CRAWL_TYPE_GET, force=force)
         return result
