@@ -46,33 +46,19 @@ RUN poetry run playwright install
 # Copy Application
 COPY . /app
 
-RUN apt-get -y update && apt-get -y upgrade && apt-get install -y --no-install-recommends ffmpeg id3v2 wget xvfb gnupg ca-certificates nodejs npm
+RUN apt-get -y update && apt-get -y upgrade && apt-get install -y --no-install-recommends ffmpeg id3v2 wget xvfb gnupg ca-certificates nodejs npm unzip
 
 
+ENV CHROME_DIR=/opt/chrome
 ENV CHROMEDRIVER_DIR=/usr/bin
 
+RUN npx -y @puppeteer/browsers install chrome@stable --install-deps --path "${CHROME_DIR}" && \
+    npx -y @puppeteer/browsers install chromedriver@stable --path "${CHROME_DIR}" && \
+    ln -sf "$(find "${CHROME_DIR}/chrome" -name chrome -type f | head -n 1)" /usr/local/bin/google-chrome && \
+    ln -sf "$(find "${CHROME_DIR}/chromedriver" -name chromedriver -type f | head -n 1)" "${CHROMEDRIVER_DIR}/chromedriver" && \
+    chmod +x "${CHROMEDRIVER_DIR}/chromedriver"
 
-# Install Chrome 114 from a mirror (e.g. mirror.cs.uchicago.edu)
-# Chrome & Chromedriver should match, if possible
-ENV CHROME_VERSION=114.0.5735.90
-
-RUN wget -q https://mirror.cs.uchicago.edu/google-chrome/pool/main/g/google-chrome-stable/google-chrome-stable_${CHROME_VERSION}-1_amd64.deb && \
-    apt-get install -y ./google-chrome-stable_${CHROME_VERSION}-1_amd64.deb && \
-    rm google-chrome-stable_${CHROME_VERSION}-1_amd64.deb
-
-
-# chromedriver https://chromedriver.storage.googleapis.com/LATEST_RELEASE
-ENV CHROMEDRIVER_VERSION=114.0.5735.90
-
-# Step 2: Download and install
-RUN wget -q -O /tmp/chromedriver.zip "https://chromedriver.storage.googleapis.com/${CHROMEDRIVER_VERSION}/chromedriver_linux64.zip" || (echo "Failed to download Chromedriver version $CHROMEDRIVER_VERSION" && exit 1) && \
-    unzip /tmp/chromedriver.zip -d ${CHROMEDRIVER_DIR} && \
-    chmod +x ${CHROMEDRIVER_DIR}/chromedriver && \
-    rm /tmp/chromedriver.zip
-
-
-# Put Chromedriver into the PATH
-ENV PATH=$CHROMEDRIVER_DIR:$PATH
+ENV PATH="${CHROMEDRIVER_DIR}:${PATH}"
 
 
 # Expose the port that Django will run on
