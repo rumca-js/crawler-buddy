@@ -105,6 +105,9 @@ class Configuration(object):
                 continue
             if crawler_class(url="https://").is_valid():
                 self.crawler_config.append(item)
+            else:
+                print(f"Crawler class {name} is not valid")
+                continue
 
         return self.crawler_config
 

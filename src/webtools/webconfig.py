@@ -28,6 +28,7 @@ from .crawlers import (
     YtdlpCrawler,
     HttpMorphCrawler,
     HttpCloakCrawler,
+    PlaywrightCrawler,
 )
 
 
@@ -93,6 +94,7 @@ class WebConfig(object):
             YtdlpCrawler,
             HttpMorphCrawler,
             HttpCloakCrawler,
+            PlaywrightCrawler,
         ]
 
         return crawlers
@@ -115,6 +117,7 @@ class WebConfig(object):
             YtdlpCrawler,
             HttpMorphCrawler,
             HttpCloakCrawler,
+            PlaywrightCrawler,
             ScriptCrawler,
         ]
 
@@ -136,6 +139,7 @@ class WebConfig(object):
         mapping.append(WebConfig.get_default_browser_setup(HttpxCrawler))
         mapping.append(WebConfig.get_default_browser_setup(HttpMorphCrawler))
         mapping.append(WebConfig.get_default_browser_setup(HttpCloakCrawler))
+        mapping.append(WebConfig.get_default_browser_setup(PlaywrightCrawler))
 
         mapping.append(WebConfig.get_seleniumundetected())
         mapping.append(WebConfig.get_seleniumheadless())
@@ -190,6 +194,8 @@ class WebConfig(object):
             script = "crawleebeautifulsoup.py"
         if name == "CrawleePlaywrightScript":
             script = "crawleeplaywright.py"
+        if name == "PlaywrightCrawler":
+            raise IOError
 
         return script
 

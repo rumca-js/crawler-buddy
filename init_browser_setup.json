@@ -99,7 +99,7 @@
   },
   {
     "crawler_name": "SeleniumWireFull",
-    "crawler_class_name": "ScriptCrawler",
+    "crawler_class_name": "SeleniumWireFull",
     "settings": {
       "driver_executable": "/usr/bin/chromedriver",
       "timeout_s": 60,
@@ -108,7 +108,15 @@
   },
   {
     "crawler_name": "SeleniumBase",
-    "crawler_class_name": "ScriptCrawler",
+    "crawler_class_name": "SeleniumBase",
+    "settings": {
+      "timeout_s": 60,
+      "delay_s": 10
+    }
+  },
+  {
+    "crawler_name": "PlaywrightCrawler",
+    "crawler_class_name": "PlaywrightCrawler",
     "settings": {
       "timeout_s": 60,
       "delay_s": 10
